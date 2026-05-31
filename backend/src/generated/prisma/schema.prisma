@@ -1,0 +1,89 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  password  String
+  role      Role      @default(CLIENT)
+  firstName String
+  lastName  String
+  createdAt DateTime  @default(now())
+  barber    Barber?
+  bookings  Booking[]
+}
+
+model Barber {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @unique
+  bio       String?
+  avatarUrl String?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id])
+  services  Service[]
+  bookings  Booking[]
+}
+
+model Service {
+  id        Int       @id @default(autoincrement())
+  barberId  Int
+  name      String
+  duration  Int
+  price     Float
+  createdAt DateTime  @default(now())
+  barber    Barber    @relation(fields: [barberId], references: [id])
+  bookings  Booking[]
+}
+
+model Booking {
+  id          Int           @id @default(autoincrement())
+  clientId    Int
+  barberId    Int
+  serviceId   Int
+  bookingDate DateTime
+  status      BookingStatus @default(PENDING)
+  createdAt   DateTime      @default(now())
+  client      User          @relation(fields: [clientId], references: [id])
+  barber      Barber        @relation(fields: [barberId], references: [id])
+  service     Service       @relation(fields: [serviceId], references: [id])
+  payment     Payment?
+}
+
+model Payment {
+  id              Int           @id @default(autoincrement())
+  bookingId       Int           @unique
+  amount          Float
+  status          PaymentStatus @default(PENDING)
+  stripePaymentId String?
+  createdAt       DateTime      @default(now())
+  booking         Booking       @relation(fields: [bookingId], references: [id])
+}
+
+enum Role {
+  CLIENT
+  BARBER
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REFUNDED
+}
