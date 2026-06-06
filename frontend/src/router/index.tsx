@@ -4,6 +4,8 @@ import Register from "../pages/Register";
 import Dashboard from "../pages/Dashboard";
 import ProtectedLayout from "../layouts/ProtectedLayout";
 import PrivateRoute from "../components/PrivateRoute";
+import Barbers from "../pages/Barbers";
+import BarberProfile from "../pages/BarberProfile";
 
 export const router = createBrowserRouter([
   {
@@ -24,7 +26,11 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <ProtectedLayout />,
-        children: [{ path: "/dashboard", element: <Dashboard /> }],
+        children: [
+          { path: "/dashboard", element: <Dashboard /> },
+          { path: "/barbers", element: <Barbers /> },
+          { path: "/barbers/:id", element: <BarberProfile /> },
+        ],
       },
     ],
   },

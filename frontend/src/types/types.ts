@@ -21,3 +21,22 @@ export interface RegisterDTO {
   firstName: string;
   lastName: string;
 }
+
+export interface Service {
+  id: number;
+  barberId: number;
+  name: string;
+  duration: number;
+  price: number;
+  createdAt: string;
+}
+
+export interface Barber {
+  id: number;
+  userId: number;
+  bio: string;
+  avatarUrl: string;
+  createdAt: string;
+  user: User;
+  services?: Service[];
+}

@@ -7,7 +7,7 @@ import {
   Box,
 } from "@mui/material";
 import { ContentCut, Logout } from "@mui/icons-material";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 
 const Navbar = () => {
@@ -42,6 +42,16 @@ const Navbar = () => {
             BARBERSHOP
           </Typography>
         </Box>
+        <Link to="/barbers" style={{ textDecoration: "none" }}>
+          <Typography
+            sx={{
+              color: "rgba(255,255,255,0.7)",
+              "&:hover": { color: "#D4AF37" },
+            }}
+          >
+            Barbiers
+          </Typography>
+        </Link>
 
         {/* Avatar + Logout */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
