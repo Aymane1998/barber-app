@@ -125,6 +125,11 @@ const BarberProfile = () => {
           fontWeight: 700,
           fontSize: 16,
         }}
+        onClick={() =>
+          navigate("/booking", {
+            state: { barber, service: barber.services?.[0] },
+          })
+        }
       >
         Réserver un créneau
       </Button>

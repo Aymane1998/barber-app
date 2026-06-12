@@ -6,6 +6,7 @@ import ProtectedLayout from "../layouts/ProtectedLayout";
 import PrivateRoute from "../components/PrivateRoute";
 import Barbers from "../pages/Barbers";
 import BarberProfile from "../pages/BarberProfile";
+import Booking from "../pages/Booking";
 
 export const router = createBrowserRouter([
   {
@@ -30,6 +31,7 @@ export const router = createBrowserRouter([
           { path: "/dashboard", element: <Dashboard /> },
           { path: "/barbers", element: <Barbers /> },
           { path: "/barbers/:id", element: <BarberProfile /> },
+          { path: "/booking", element: <Booking /> },
         ],
       },
     ],
